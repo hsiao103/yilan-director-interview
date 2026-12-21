@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宜蘭候用主任口試練習</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ec;--card:#fffefa;--ink:#192e27;--muted:#50615a;--line:#d5ddd3;--green:#215b47;--wash:#e8f1e8;--sand:#f8eed9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{background:#173f33;color:white;padding:34px max(22px,calc((100% - 1080px)/2)) 38px}header h1{font-size:clamp(27px,5vw,45px);line-height:1.16;margin:3px 0 10px;letter-spacing:.045em}header p{margin:0;color:#d9ebe0}.header-label{font-size:.82rem;letter-spacing:.13em;color:#e9dfbf}
+main{max-width:1124px;margin:auto;padding:22px 22px 36px}.toolbar,.actions,.timer-controls,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.toolbar label{font-weight:700}.stats{font-size:.92rem;color:var(--muted)}progress{width:104px;height:10px;accent-color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,28px)}.question{border-top:5px solid var(--green)}.side{display:grid;gap:14px}.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.tag{background:var(--wash);color:var(--green);padding:2px 9px;border-radius:5px;font-weight:700}h2{margin:10px 0 4px;font-size:clamp(24px,4vw,33px);line-height:1.3}h3{margin:0;font-size:1.08rem}.prompt{font-size:clamp(19px,2.8vw,24px);line-height:1.55;margin:15px 0 19px}.origin{font-size:.87rem;color:var(--muted);margin:12px 0 0}
+button,select,textarea{font:inherit;color:inherit}button,select{border:1px solid #b3c3b8;border-radius:8px;background:var(--card);padding:7px 12px;min-height:43px}button{cursor:pointer;font-weight:700}button:hover:enabled,select:hover{background:var(--wash)}button:disabled{opacity:.48;cursor:default}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:enabled{background:#174535}.nav{margin-top:14px}.spacer{flex:1}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{margin-top:5px}summary{cursor:pointer;font-weight:750;color:var(--green);padding:4px 0}details p{margin:7px 0 1px}.follow{background:var(--sand);padding:9px 13px;border-radius:8px}.strategy{margin:7px 0 1px;padding-inline-start:1.4em}.strategy li{padding:3px 0}.strategy strong{display:block}.policy{margin-top:8px;padding:9px 12px;background:#f0f4ee;border-radius:8px}.policy a,a{color:#1d5746;text-underline-offset:.18em}.policy small{color:var(--muted);margin-right:.5em}.policy p{font-size:.94rem}
+.timer{font-variant-numeric:tabular-nums;font-size:3rem;line-height:1.2;font-weight:780;padding:8px 0 11px}.timer-controls{gap:6px}.settings{margin-top:8px}.settings label{font-size:.9rem;color:var(--muted)}.settings select{margin-left:5px}textarea{display:block;width:100%;min-height:126px;resize:vertical;border:1px solid #b3c3b8;border-radius:8px;background:#fbfcf8;padding:8px 10px;margin-top:8px}.hint,footer{font-size:.85rem;color:var(--muted)}.hint{margin:7px 0 0}footer{margin-top:22px}footer p{margin:6px 0}
+:focus-visible{outline:3px solid #986318;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}@media(max-width:500px){header{padding-top:25px;padding-bottom:27px}main{padding:14px 12px 26px}.side{grid-template-columns:1fr}.toolbar select{max-width:180px}.nav .spacer{display:none}}
+</style>
+</head>
+<body>
+<header><p class="header-label">宜蘭縣國民中小學</p><h1>候用主任口試練習</h1><p>一次練一題。先口答，再開啟追問、思考策略與政策依據。</p></header>
+<main>
+<div class="toolbar"><div><label for="filter">練習範圍</label> <select id="filter"><option value="">全部題目</option><option>領導與校務</option><option>課程與教師</option><option>學生支持與校安</option><option value="unfinished">尚未完成</option></select></div><div class="stats"><span id="progressText"></span><progress id="progress" max="18" value="0" aria-label="全部題目練習進度"></progress></div></div>
+<div class="layout">
+<section class="card question" aria-labelledby="topic">
+<div class="meta"><span class="tag" id="group"></span><span id="position"></span></div>
+<h2 id="topic" tabindex="-1"></h2>
+<p id="prompt" class="prompt"></p>
+<details id="followBox"><summary>口委追問</summary><p class="follow" id="follow"></p></details>
+<details id="strategyBox"><summary>思考策略</summary><ol class="strategy" id="strategy"></ol></details>
+<details id="policyBox"><summary>國家政策與法規</summary><div id="policies"></div></details>
+<p id="origin" class="origin"></p>
+<div class="actions nav"><button id="previous">上一題</button><button id="next" class="primary">下一題</button><button id="random">隨機抽題</button><span class="spacer"></span><button id="complete" aria-pressed="false">標記完成</button></div>
+</section>
+<aside class="side" aria-label="練習工具">
+<section class="card"><h3>作答計時</h3><div id="timer" class="timer" role="timer">02:00</div><div class="timer-controls"><button class="primary" id="start">開始</button><button id="reset">重設</button></div><div class="settings"><label for="duration">每題時間<select id="duration"><option value="60">1 分鐘</option><option value="90">90 秒</option><option value="120" selected>2 分鐘</option><option value="180">3 分鐘</option></select></label></div><p id="timeStatus" class="hint" aria-live="polite"></p></section>
+<section class="card"><h3><label for="notes">本題筆記</label></h3><textarea id="notes" placeholder="記下你的判斷、實例或下次想補充的證據"></textarea><p id="saveHint" class="hint"></p></section>
+</aside>
+</div>
+<p id="notice" class="sr-only" role="status"></p>
+<footer><p>18 題為跨縣市真題改編與宜蘭情境模擬。原始公開資料目前可核對宜蘭甄選簡章。<a href="https://web.fsjh.ilc.edu.tw/BData/2024/38249-1.pdf#page=3" target="_blank" rel="noopener noreferrer">宜蘭縣 114 年甄選簡章</a></p><p>政策資料查核日期為 115 年 12 月 21 日。法規適用請核對官方連結及施行日期。</p></footer>
+</main>
+<script>
+"use strict";
+const raw = [["領導與校務","中層領導","校長希望下學期全校實施新課程，教師反映備課時間不足。身為主任，你怎麼向校長說明現場困難，又怎麼和教師形成共識？","如果兩方都希望你代為說服對方，你如何界定自己的責任？","南投 111 年國小、臺中 114 年國中","釐清目標與授權｜確認校長要改善的學生學習問題，以及你可以決定的事項。","掌握現場負荷｜用課表、備課需求與教師意見說明限制，提出不同推動範圍。","建立回饋節點｜說清楚誰協調、誰決定，以及何時回看教師負荷和學生表現。","edu:用校務治理與分工說明主任的執行角色。","curr:把新課程的取捨回扣學生學習目標。"],["領導與校務","行政交接","你新接任主任，兩位組長也是新手，近期又有三項業務即將到期。第一週你會優先掌握什麼？","組長找得到舊檔案，卻看不出當時為何那樣決定，你怎麼處理？","嘉義 112 學年度國小","依期限與影響排程｜辨識逾期後果、未結事項與可協調的資源。","補齊決策脈絡｜從核定紀錄、業務承辦人和現有文件回溯，註明待查事項。","檢驗交接成果｜請組長用交接資料走一次流程，據以修訂清單。","archives:正式公文與核定紀錄依機關檔案管理規範處理，交接另可補上業務脈絡。"],["課程與教師","課程評鑑","學校課程評鑑年年完成，但同一項學習問題連續兩年出現。你會怎麼帶領課程發展委員會檢視？","教師觀察和學生評量結果不一致，你會再查什麼？","新竹市 113 學年度國小","界定問題｜把籠統的低成效拆到年級、學習目標或特定任務。","交叉檢視證據｜比對學生作品、評量題型、課堂觀察和實施紀錄。","安排再評估｜設定一項可執行的課程修正，約定何時看哪一項證據。","curr:用總綱的課程評鑑與課程發展機制，連結證據、修訂與再檢核。"],["課程與教師","學習扶助","四年級閱讀理解表現逐年下降，參加學習扶助的人數也增加。你如何判斷問題出在課程、教學、評量，或其他因素？","全校平均進步，但原本落後的學生進步有限，你怎麼調整？","南投 111 年國小","追查學習斷點｜從學生答題與作品辨識閱讀困難，確認評量是否對準教學。","區分支持層次｜判斷哪些需要調整全班教學，哪些需要額外扶助。","看見個別進步｜以學生分組或個別前後表現檢視，評估調整後的效果。","support:對照學習扶助作業要點的對象、評量及扶助機制，連回班級教學。"],["課程與教師","教師專業社群","校內有共備社群，教師也按時參與，但共備內容很少用在課堂。你會怎麼和教師一起調整？","學期末用什麼證據判斷社群是否改善了學生學習？","苗栗 113 學年度國中小","從課堂問題出發｜找出教師願意共解的一個學習困難。","設計小規模試教｜安排共備、試教和同儕回饋，預留調整時間。","用學生作品回看｜聚焦作品、觀察或表現的變化，讓社群據此修訂。","curr:將社群運作連到總綱的教師專業發展、公開授課與專業回饋。"],["課程與教師","在地課程","宜蘭一所小校想以河川、農村或海岸生活發展校訂課程。請選一個情境，說明你如何帶領教師與社區共同規劃。","社區期待大型成果展，教師重視探究歷程，你怎麼協調？","嘉義 112 學年度國小、雲林 115 年國小","設定探究問題｜選一個學生可觀察、比較並提出解釋的地方議題。","分配課程角色｜讓社區夥伴參與內容形成，教師設計學習任務與評量。","對齊成果與歷程｜檢查展示能否呈現學生取證、反思與詮釋。","curr:以核心素養和校訂課程設計連結地方經驗與學習表現。"],["學生支持與校安","融合教育","普通班教師反映一名有特殊教育需求的學生經常中斷課堂，家長也來反映。你怎麼盤點學生和教師的支持需求？","支援人力短期無法增加，你如何排序？","苗栗 113 學年度國中小、臺中 114 年國中","辨識需求｜掌握情境、參與障礙與學生優勢，聽取教師和家庭資訊。","連結個別化支持｜和普特教團隊檢視課堂調整、專業服務及既有個別化教育計畫。","檢核參與｜用參與表現、衝突頻率與教師觀察回看調整。","special:以融合教育、合理調整、個別化教育計畫與支持服務說明分工。"],["學生支持與校安","疑似校園事件","家長反映孩子長期在班群被嘲諷，並提供可能涉及性別羞辱的訊息。學校剛接獲反映，你先掌握哪些資訊、啟動哪些工作？","正式調查前，家長要求公開同學姓名，你怎麼回應？","雲林 115 年國中、新竹市 113 學年度國小","先支持與保全｜掌握學生安全、當事人需求與原始資料，限制資訊流通。","辨識與通報｜依初步資訊辨識疑似性別事件、霸凌及其他程序的適用，確認權責和時限。","清楚告知｜說明學校已啟動的工作、後續聯繫方式，以及可告知的範圍。","gender:題目涉及性別線索，查核疑似性別事件的移送及保密規定。","bullying:查核霸凌案件的通報、處理與輔導機制。","guidance:連結後續學生輔導與跨處室支持。"],["學生支持與校安","教師事件與程序","家長檢舉教師管教不當，轉傳影片只有十幾秒，各方說法不同。你如何協助校長釐清程序、分工並維持教學？","家長與教師都要求得知另一方提供了哪些說法，你怎麼溝通？","彰化 112 學年度國小、苗栗 113 學年度國中小","整理案情與風險｜分清楚通報資訊、可驗證事實和仍待釐清的主張。","確認案件分流｜依適用法規檢視受理、調查、迴避與權利告知，避免主任自行定性。","維持師生支持｜設定聯繫窗口與資訊權限，兼顧學生受教和教師程序保障。","teacher:以法規資料庫的適用版本核對案件分流、處理權責與程序。","draft:教育部 115 年 12 月 17 日宣布推動校事會議退場。實際適用程序以修正發布及施行日期為準。"],["學生支持與校安","社會情緒學習","學校想推動社會情緒學習（SEL），導師說課程已排滿，輔導室也缺人力。你會選哪個年級或情境先開始？","三個月後，怎麼了解學生是否在日常互動中使用所學？","雲林 115 年國小、國中","選定可觀察情境｜從班級正在面對的情緒調節或衝突問題出發。","融入既有活動｜將技能練習放入班級日常，確認教師需要哪些支持。","追蹤行為表現｜設定觀察時點與行為指標，搭配學生自評和教師回饋。","sel:連結第一期五年計畫的師生情緒健康與全校支持方向。","guidance:遇到個別高需求學生時，銜接校內輔導機制。"],["課程與教師","雙語教育","偏遠小校想增加學生使用英語的機會，但師資有限，家長也擔心影響領域學習。你怎麼界定第一學期的推動範圍？","活動參與度高，學生卻很少主動使用英語，你會調整什麼？","彰化 111 學年度國小、雲林 115 年國小","分開兩種目標｜界定領域理解與實際使用英語的目標及其證據。","選擇可負擔情境｜盤點師資與學生語言需求，安排有明確溝通目的的小規模任務。","比對參與和學習｜觀察哪些學生在何種情況使用英語，以及領域理解是否維持。","bilingual:從教育部雙語教育計畫對照學校階段、推動條件及支持方向。"],["課程與教師","AI 與數位學習","部分高年級學生用生成式 AI 完成作業，老師對可接受的使用方式意見不一。你如何帶領學校形成可執行的共識？","校外取得工具的機會差異很大，作業和評量要怎麼調整？","臺中 114 年國中、南投 115 年國小","先界定學習目標｜分辨練習輔助、成果產出與評量各自允許的用途。","設計可核對的過程｜思考使用揭露、事實查核、個資與學生作品歷程。","檢查機會公平｜比較可取得資源的學生與其他學生，設計等值任務。","ai:對照數位教學指引的生成式 AI 使用原則。","aiwork:用教育部作業及評量注意事項檢視規則、學習成果與替代做法。"],["領導與校務","報考動機與行政經驗","請選一件你曾主責的校務，說明當時你做了什麼決定、承擔什麼責任，以及這段經驗如何影響你報考主任。","重新做一次，你最想改變哪個決定？","宜蘭情境延伸","選一件可查證的事｜交代情境、你的授權和責任。","聚焦一個關鍵決策｜說明資訊、取捨、執行與結果。","以反思收束｜指出當時的限制及再次處理時會怎麼調整。","selection:用中央甄選儲訓辦法理解甄選與儲訓制度，個人經驗可連結到主任職責。"],["領導與校務","山區小校與人力","你到南澳或大同一所小校服務，代理教師流動、同仁多職兼任。你如何安排第一學期的校務優先順序？","校長希望延續既有計畫，教師卻反映工作量已超出負荷，你怎麼協調？","宜蘭情境延伸","盤點基本運作｜掌握人力缺口、課務、學生支持與既有承諾。","提出調整方案｜比較必要性、工作量、影響的學生與可借力的資源。","設定回看時間｜以課務穩定、參與機會與教師負荷追蹤。","rural:連結偏遠地區師資、教育資源與學習機會，並確認學校認定及適用支持。"],["課程與教師","原住民族文化課程","學校想邀請部落耆老共同設計課程，教師想把訪談與影像上傳供跨校分享。你如何與部落討論課程和使用範圍？","部落夥伴同意課堂使用，但對公開展示有疑慮，你會如何調整？","宜蘭情境延伸","先確認共作方式｜釐清部落夥伴如何參與決策，以及哪些內容適合入課。","分開討論使用情境｜分別確認錄製、課堂、跨校與公開用途的同意及授權。","讓夥伴回看成品｜約定呈現、署名與更正方式，準備替代成果。","indigenous:以尊重民族意願與文化傳承為課程設計原則。","culture:涉及傳統智慧創作時，查明法定保護與權利範圍，並尊重部落協議。"],["學生支持與校安","豪雨與放學應變","宜蘭午後豪雨，通學路線傳出積水，部分家長無法接送。離放學剩 30 分鐘，你怎麼統整資訊、分工與對外聯繫？","兩條通學路線的資訊互相矛盾，家長急著帶走孩子，你怎麼決定？","宜蘭情境延伸","查證並排序風險｜標明路況來源、更新時間與尚未確認的區域。","說明決策與任務｜確認校內應變指揮、學生照顧、通報和家長聯繫的負責人。","設定交接與更新｜說明學生接送交接如何記錄，以及何時更新資訊。","safety:依事件判斷校安通報類別，並扣合學校防災計畫與縣府指示。"],["課程與教師","美感教育與 AI／XR","學校獲經費以 AI 或 XR 發展在地美感課程。你如何讓學生觀察地方的形式特徵，也能解讀背後的生活與文化意義？","設備只夠一班輪用，部分學生使用頭戴裝置會不適，你怎麼安排？","宜蘭情境延伸","從形走向意｜設計觀察形態、色彩或材質的任務，再引導學生解讀文化脈絡。","說明科技用途｜確認 AI 或 XR 支持哪一項學習，安排可達成相同目標的參與方式。","檢視學生詮釋｜以作品、說明或修正歷程判斷學生是否能連結形式與意義。","aesthetics:連結第三期五年計畫的生活美感、跨域學習與科技應用。","ai:用數位教學指引檢視工具選擇與學生使用規範。"],["領導與校務","校園空間與工程","開學前兩週，校園工程傳出延誤，施工區靠近學生主要動線。身為總務主任，你如何提出可執行的開學安排？","承包商表示如期完工就必須縮短檢查時間，你如何向校長說明判斷？","宜蘭情境延伸","查證施工與契約｜確認進度、契約權責及開學前可安全使用的區域。","提出替代動線｜評估隔離、無障礙、通學與緊急疏散並分配查核工作。","說明開放條件｜交代查驗、驗收與開放使用的決策依據及對外溝通。","procurement:用政府採購法的查驗與驗收規範對照個案契約及權責。"]];
+const sources = {"edu":["法規","國民教育法","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070001"],"curr":["課綱","十二年國民基本教育課程綱要總綱","https://www.naer.edu.tw/PageSyllabus?fid=52"],"archives":["法規","檔案法","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030134"],"support":["行政規則","國教署補助辦理國民中小學學生學習扶助作業要點","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001436"],"special":["法規","特殊教育法","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080027"],"gender":["法規","校園性別事件防治準則","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080069"],"bullying":["法規","校園霸凌防制準則","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL000683"],"guidance":["法規","學生輔導法","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070058"],"teacher":["法規","高級中等以下學校教師解聘不續聘停聘或資遣辦法","https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001995"],"draft":["政策動態","校事會議退場暨教師權益保障措施","https://www.edu.tw/News_Content.aspx?n=9E7AC85F1954DDA8&s=6B84419705204941&sms=169B8E91BB75571F"],"sel":["政策計畫","社會情緒學習中長程計畫第一期（114–118 年）","https://www.moe.gov.tw/News_Content.aspx?n=9E7AC85F1954DDA8&s=CA99860C9634CFB0"],"bilingual":["政策計畫","2026–2032 年雙語教育計畫","https://www.edu.tw/News_Content.aspx?n=D33B55D537402BAA&s=64BA31A5838F3BBD&sms=954974C68391B710"],"ai":["指引","中小學數位教學指引 3.0","https://pads.moe.edu.tw/download_file.php?file=%E6%95%99%E8%82%B2%E9%83%A8%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%95%B8%E4%BD%8D%E6%95%99%E5%AD%B8%E6%8C%87%E5%BC%953.0%E7%89%881140113.pdf&old=upload"],"aiwork":["教育部函","國民中小學學生學習評量及作業使用生成式人工智慧注意事項","https://www.shjh.ntpc.edu.tw/var/file/0/1000/img/5/553677718.pdf#page=1"],"selection":["法規","公立國民小學及國民中學校長主任甄選儲訓辦法","https://edu.law.moe.gov.tw/LawContent.aspx?id=FL008433"],"rural":["法規","偏遠地區學校教育發展條例","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0070073"],"indigenous":["法規","原住民族教育法","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020037"],"culture":["法規","原住民族傳統智慧創作保護條例","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0130021"],"safety":["行政規則","校園安全及災害事件通報作業要點","https://edu.law.moe.gov.tw/LawContent.aspx?id=FL028684"],"aesthetics":["政策計畫","教育部美感教育中長程計畫第三期（113–117 年）","https://www.edu.tw/News_Content4.aspx?n=D33B55D537402BAA&s=E2142AAB3D722F82&sms=954974C68391B710"],"procurement":["法規","政府採購法","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030057"]};
+const questions = raw.map(([group, topic, prompt, follow, origin, ...rest], index) => ({
+  id: String(index + 1), group, topic, prompt, follow, origin,
+  strategy: rest.slice(0, 3).map(item => item.split("｜")),
+  policies: rest.slice(3).map(item => {
+    const boundary = item.indexOf(":");
+    return { source: sources[item.slice(0, boundary)], use: item.slice(boundary + 1) };
+  })
+}));
+const ui = Object.fromEntries(Array.from(document.querySelectorAll("[id]"), item => [item.id, item]));
+const storageKey = "yilan-director-practice-v1";
+let storageAvailable = true;
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+  localStorage.setItem(storageKey, JSON.stringify(saved));
+} catch {
+  storageAvailable = false;
+}
+const completed = new Set((Array.isArray(saved.completed) ? saved.completed : []).filter(id => questions.some(q => q.id === id)));
+const notes = saved.notes && typeof saved.notes === "object" ? saved.notes : {};
+let current = questions.find(q => q.id === saved.current) || questions[0];
+if (["60", "90", "120", "180"].includes(saved.duration)) ui.duration.value = saved.duration;
+let seconds, deadline = null, interval = null;
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({current: current.id, completed: [...completed], notes, duration: ui.duration.value}));
+  } catch {
+    storageAvailable = false;
+  }
+  ui.saveHint.textContent = storageAvailable ? "筆記與進度保存在這個瀏覽器。" : "瀏覽器限制本機儲存，本次資料只保留到關閉或重新整理。";
+}
+function filtered() {
+  return questions.filter(q => !ui.filter.value || (ui.filter.value === "unfinished" ? !completed.has(q.id) : q.group === ui.filter.value));
+}
+function node(tag, content) {
+  const element = document.createElement(tag);
+  if (content !== undefined) element.textContent = content;
+  return element;
+}
+function render(focus = false) {
+  const pool = filtered();
+  const index = pool.indexOf(current);
+  ui.group.textContent = current.group;
+  ui.position.textContent = "第 " + current.id.padStart(2, "0") + " 題／共 " + questions.length + " 題";
+  ui.topic.textContent = current.topic;
+  ui.prompt.textContent = current.prompt;
+  ui.follow.textContent = current.follow;
+  ui.origin.textContent = current.origin === "宜蘭情境延伸" ? current.origin + "・模擬題" : "筆試改編來源｜" + current.origin;
+  ui.notes.value = notes[current.id] || "";
+  ui.strategy.replaceChildren(...current.strategy.map(([label, explanation]) => {
+    const li = node("li");
+    li.append(node("strong", label), node("span", explanation));
+    return li;
+  }));
+  ui.policies.replaceChildren(...current.policies.map(({source: [kind, title, url], use}) => {
+    const box = node("div");
+    box.className = "policy";
+    const link = node("a", title);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    box.append(node("small", kind), link, node("p", use));
+    return box;
+  }));
+  for (const box of [ui.followBox, ui.strategyBox, ui.policyBox]) box.open = false;
+  ui.previous.disabled = pool.length < 2 || index < 0;
+  ui.next.disabled = pool.length < 2 || index < 0;
+  ui.random.disabled = pool.length < 2 || index < 0;
+  updateProgress();
+  resetTimer();
+  save();
+  if (focus) ui.topic.focus();
+}
+function updateProgress() {
+  ui.progress.value = completed.size;
+  ui.progressText.textContent = "已完成 " + completed.size + "／" + questions.length;
+  const done = completed.has(current.id);
+  ui.complete.textContent = done ? "取消完成" : "標記完成";
+  ui.complete.setAttribute("aria-pressed", String(done));
+}
+function changeQuestion(question) {
+  if (!question || question === current) return;
+  current = question;
+  render(true);
+}
+function move(step) {
+  const pool = filtered();
+  changeQuestion(pool[(pool.indexOf(current) + step + pool.length) % pool.length]);
+}
+function drawTimer() {
+  ui.timer.textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+}
+function stopTimer() {
+  clearInterval(interval);
+  interval = null;
+  deadline = null;
+}
+function resetTimer() {
+  stopTimer();
+  seconds = Number(ui.duration.value);
+  ui.timeStatus.textContent = "";
+  ui.start.textContent = "開始";
+  drawTimer();
+}
+function tick() {
+  if (deadline === null) return;
+  seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  drawTimer();
+  if (seconds === 0) {
+    stopTimer();
+    ui.start.textContent = "再練一次";
+    ui.timeStatus.textContent = "時間到。可以展開追問或檢視思考策略。";
+  }
+}
+ui.start.addEventListener("click", () => {
+  if (deadline !== null) {
+    tick();
+    if (seconds === 0) return;
+    stopTimer();
+    ui.start.textContent = "繼續";
+    ui.timeStatus.textContent = "已暫停";
+    return;
+  }
+  if (seconds === 0) resetTimer();
+  deadline = Date.now() + seconds * 1000;
+  ui.start.textContent = "暫停";
+  ui.timeStatus.textContent = "計時中";
+  interval = setInterval(tick, 200);
+});
+ui.reset.addEventListener("click", resetTimer);
+ui.duration.addEventListener("change", () => { resetTimer(); save(); });
+ui.previous.addEventListener("click", () => move(-1));
+ui.next.addEventListener("click", () => move(1));
+ui.random.addEventListener("click", () => {
+  const pool = filtered().filter(q => q !== current);
+  changeQuestion(pool[Math.floor(Math.random() * pool.length)]);
+});
+ui.filter.addEventListener("change", () => {
+  const pool = filtered();
+  if (!pool.length) {
+    ui.filter.value = "";
+    ui.notice.textContent = "所有題目都已完成，已顯示全部題目。";
+    ui.timeStatus.textContent = "所有題目都已完成，已顯示全部題目。";
+    return;
+  }
+  if (!pool.includes(current)) current = pool[0];
+  render();
+});
+ui.notes.addEventListener("input", () => {
+  notes[current.id] = ui.notes.value;
+  save();
+});
+ui.complete.addEventListener("click", () => {
+  if (completed.has(current.id)) completed.delete(current.id);
+  else completed.add(current.id);
+  updateProgress();
+  if (ui.filter.value === "unfinished" && completed.has(current.id)) {
+    const remaining = filtered();
+    const next = remaining.find(q => Number(q.id) > Number(current.id)) || remaining[0];
+    if (next) changeQuestion(next);
+    else {
+      ui.filter.value = "";
+      render();
+      ui.notice.textContent = "所有題目都已完成。";
+      ui.timeStatus.textContent = "所有題目都已完成。";
+    }
+  }
+  save();
+});
+document.addEventListener("visibilitychange", tick);
+render();
+</script>
+</body>
+</html>
